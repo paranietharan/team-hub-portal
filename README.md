@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Hub Portal
 
-## Getting Started
+## Pre-seeded Demo Credentials
 
-First, run the development server:
+For quick evaluation, pre-configured accounts are seeded into PostgreSQL with 1-click fill buttons on the login page:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| User | Email | Password | Role |
+| :--- | :--- | :--- | :--- |
+| **Admin User** | `admin@teamhub.com` | `password123` | `ADMIN` |
+| **Member User** | `jane@teamhub.com` | `password123` | `MEMBER` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quick Start Guide
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
+- [Node.js 20+](https://nodejs.org/)
+- [Docker](https://www.docker.com/) & Docker Compose
 
-## Learn More
+### Option A: Full-Stack Docker (Recommended - Auto-Migrates & Auto-Seeds!)
 
-To learn more about Next.js, take a look at the following resources:
+1. **Build and Launch Everything**:
+   ```bash
+   docker compose up --build
+   ```
+   *The container automatically pushes database migrations and seeds initial demo users and announcements.*
+2. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Option B: Local Dev Mode (Database in Docker + `npm run dev`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Start PostgreSQL Database**:
+   ```bash
+   docker compose -f docker-compose.db.yml up -d
+   ```
 
-## Deploy on Vercel
+2. **Run Migrations & Seed Sample Data**:
+   ```bash
+   npx prisma db push
+   npx prisma db seed
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Start Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
