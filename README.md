@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Hub Portal
 
-## Getting Started
+## Pre-seeded Demo Credentials
 
-First, run the development server:
+For quick evaluation, pre-configured accounts are seeded into PostgreSQL with 1-click fill buttons on the login page:
 
+| User | Email | Password | Role |
+| :--- | :--- | :--- | :--- |
+| **Admin User** | `admin@teamhub.com` | `password123` | `ADMIN` |
+| **Member User** | `jane@teamhub.com` | `password123` | `MEMBER` |
+
+
+## Quick Start Guide
+
+### Prerequisites
+- [Node.js 20+](https://nodejs.org/)
+- [Docker](https://www.docker.com/) & Docker Compose
+
+### Option A: Full-Stack Docker (Recommended - Auto-Migrates & Auto-Seeds!)
+
+1. **Build and Launch Everything**:
+   ```bash
+   docker compose up --build
+   ```
+   *The container automatically syncs the database schema (Prisma `db push`) and seeds initial demo users and announcements.*
+2. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Option B: Local Dev Mode (Database in Docker + `npm run dev`)
+
+1. **Start PostgreSQL Database**:
+   ```bash
+   docker compose -f docker-compose.yml up -d postgres
+   ```
+
+2. **Run Migrations & Seed Sample Data**:
+   ```bash
+   npx prisma db push
+   npx prisma db seed
+   ```
+
+3. **Start Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Example .env file
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# PostgreSQL Database Credentials
+POSTGRES_USER="teamhub"
+POSTGRES_PASSWORD="teamhub_password"
+POSTGRES_DB="teamhub_db"
+POSTGRES_PORT="5432"
+
+# Database Connection String for Prisma/App
+DATABASE_URL="postgresql://teamhub:teamhub_password@localhost:5432/teamhub_db?schema=public"
+
+# JWT Secret Key for Session Authentication (Mandatory, minimum 32 characters for production)
+JWT_SECRET="e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8"
+
+# Application Environment
+NODE_ENV="development"
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
