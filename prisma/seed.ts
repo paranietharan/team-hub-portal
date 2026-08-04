@@ -6,9 +6,12 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('Starting database seeding...');
 
-  // Clean existing data
-  await prisma.announcement.deleteMany();
-  await prisma.user.deleteMany();
+  // Seed data if there is no data
+  const existingUserCount = await prisma.user.count();
+  if (existingUserCount > 0) {
+    console.log('Skipping seed: users already exist.');
+    return;
+  }
 
   // Create demo users
   const adminPasswordHash = await bcrypt.hash('password123', 10);

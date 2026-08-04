@@ -21,8 +21,12 @@ export async function middleware(request: NextRequest) {
 
   // Public paths that do not require auth
   const isAuthPage = pathname === '/login';
-  const isPublicApi = pathname === '/api/auth/login';
-  const isStaticFile = pathname.startsWith('/_next') || pathname.startsWith('/favicon.ico') || pathname.includes('.');
+  const isPublicApi = pathname === '/api/auth/login' || pathname === '/api/auth/logout';
+  const isStaticFile =
+    pathname.startsWith('/_next') ||
+    pathname === '/favicon.ico' ||
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml';
 
   if (isStaticFile || isPublicApi) {
     return NextResponse.next();
